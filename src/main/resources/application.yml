@@ -24,7 +24,7 @@ spring:
       hibernate.jdbc.time_zone: UTC
       hibernate.boot.allow_jdbc_metadata_access: ${JPA_JDBC_METADATA_ACCESS:true}
   flyway:
-    schemas: iam,profiles,projects,engagements,payments,reputation,certification
+    schemas: iam,profiles,projects,engagements,payments,reputation,certification,assistance
     create-schemas: true
     default-schema: public
   messages:
@@ -96,6 +96,12 @@ chambita:
   certification:
     portal-base-url: ${VERIFICATION_PORTAL_URL:http://localhost:5500}
     max-attempts: 3
+  assistant:
+    daily-limit: ${ASSISTANT_DAILY_LIMIT:20}
+    timeout-seconds: 20
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
   storage:
     supabase-url: ${SUPABASE_URL:}
     service-key: ${SUPABASE_SERVICE_KEY:}
