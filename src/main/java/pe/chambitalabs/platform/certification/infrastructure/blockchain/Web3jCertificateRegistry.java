@@ -14,6 +14,7 @@ import org.web3j.abi.datatypes.generated.Bytes32;
 import org.web3j.abi.datatypes.generated.Uint256;
 import org.web3j.crypto.Credentials;
 import org.web3j.protocol.Web3j;
+import org.web3j.protocol.core.methods.request.Transaction;
 import org.web3j.protocol.http.HttpService;
 import org.web3j.tx.RawTransactionManager;
 import org.web3j.utils.Numeric;
@@ -33,7 +34,8 @@ import java.util.Optional;
 public class Web3jCertificateRegistry implements BlockchainCertificateRegistry {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(Web3jCertificateRegistry.class);
-    private static final BigInteger GAS_LIMIT = BigInteger.valueOf(350_000);
+    /** Margin over eth_estimateGas, in percent: the gas schedule of Sepolia changes with each upgrade. */
+    private static final BigInteger GAS_MARGIN_PERCENT = BigInteger.valueOf(130);
     private static final Event CERTIFICATE_ISSUED = new Event("CertificateIssued", List.of(
             new TypeReference<Uint256>(true) { }, new TypeReference<Address>(true) { },
             new TypeReference<Bytes32>(true) { }));
@@ -107,7 +109,13 @@ public class Web3jCertificateRegistry implements BlockchainCertificateRegistry {
         try {
             var gasPrice = web3j.ethGasPrice().send().getGasPrice().multiply(BigInteger.valueOf(12))
                     .divide(BigInteger.TEN);
-            var response = transactionManager.sendTransaction(gasPrice, GAS_LIMIT, contractAddress, data,
+            var estimate = web3j.ethEstimateGas(Transaction.createEthCallTransaction(
+                    transactionManager.getFromAddress(), contractAddress, data)).send();
+            if (estimate.hasError()) {
+                throw new IllegalStateException("RPC error: " + estimate.getError().getMessage());
+            }
+            var gasLimit = estimate.getAmountUsed().multiply(GAS_MARGIN_PERCENT).divide(BigInteger.valueOf(100));
+            var response = transactionManager.sendTransaction(gasPrice, gasLimit, contractAddress, data,
                     BigInteger.ZERO);
             if (response.hasError()) {
                 throw new IllegalStateException("RPC error: " + response.getError().getMessage());
