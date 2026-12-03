@@ -211,6 +211,12 @@ public class ApiStepDefinitions {
         context.send(method, path, null, null, null);
     }
 
+    @When("an anonymous user sends a GET request to {string} through the HTTPS proxy {string}")
+    public void anonymousSendsThroughProxy(String path, String host) {
+        context.send("GET", path, null, null, null,
+                java.util.Map.of("X-Forwarded-Proto", "https", "X-Forwarded-Host", host));
+    }
+
     // ---------- Assertions ----------
 
     @Then("the response status is {int}")

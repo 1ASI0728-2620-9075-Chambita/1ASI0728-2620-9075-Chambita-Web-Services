@@ -77,7 +77,15 @@ public class ScenarioContext {
     }
 
     public void send(String method, String path, String body, String token, String language) {
+        send(method, path, body, token, language, java.util.Map.of());
+    }
+
+    public void send(String method, String path, String body, String token, String language,
+                     java.util.Map<String, String> headers) {
         var spec = client.method(org.springframework.http.HttpMethod.valueOf(method)).uri(resolve(path));
+        for (var header : headers.entrySet()) {
+            spec = spec.header(header.getKey(), header.getValue());
+        }
         if (token != null) {
             spec = spec.header(HttpHeaders.AUTHORIZATION, "Bearer " + token);
         }
