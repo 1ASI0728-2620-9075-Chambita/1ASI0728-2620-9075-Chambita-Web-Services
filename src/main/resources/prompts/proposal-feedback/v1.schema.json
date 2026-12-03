@@ -1,0 +1,7 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "recommendations": {"type": "ARRAY", "items": {"type": "STRING"}}
+  },
+  "required": ["recommendations"]
+}
