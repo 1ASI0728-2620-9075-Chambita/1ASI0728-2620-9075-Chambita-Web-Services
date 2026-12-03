@@ -1,0 +1,15 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "title": {"type": "STRING"},
+    "description": {"type": "STRING"},
+    "category": {"type": "STRING", "enum": ["GRAPHIC_DESIGN", "SOFTWARE_DEVELOPMENT", "DIGITAL_MARKETING", "COPYWRITING"]},
+    "deliverables": {"type": "ARRAY", "items": {"type": "STRING"}},
+    "skills": {"type": "ARRAY", "items": {"type": "STRING"}},
+    "budgetMin": {"type": "NUMBER"},
+    "budgetMax": {"type": "NUMBER"},
+    "suggestedDeliveryDays": {"type": "INTEGER"},
+    "followUpQuestions": {"type": "ARRAY", "items": {"type": "STRING"}}
+  },
+  "required": ["title", "description", "category", "deliverables", "skills", "followUpQuestions"]
+}
