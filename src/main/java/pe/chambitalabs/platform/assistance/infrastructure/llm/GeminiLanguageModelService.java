@@ -37,7 +37,7 @@ public class GeminiLanguageModelService implements LanguageModelService {
 
     public GeminiLanguageModelService(ObjectMapper objectMapper,
                                       @Value("${chambita.assistant.gemini.api-key:}") String apiKey,
-                                      @Value("${chambita.assistant.gemini.model:gemini-2.5-flash}") String model,
+                                      @Value("${chambita.assistant.gemini.model:gemini-3.5-flash-lite}") String model,
                                       @Value("${chambita.assistant.gemini.base-url:https://generativelanguage.googleapis.com/v1beta}")
                                       String baseUrl,
                                       @Value("${chambita.assistant.timeout-seconds:20}") int timeoutSeconds) {

@@ -11,5 +11,5 @@
     "suggestedDeliveryDays": {"type": "INTEGER"},
     "followUpQuestions": {"type": "ARRAY", "items": {"type": "STRING"}}
   },
-  "required": ["title", "description", "category", "deliverables", "skills", "followUpQuestions"]
+  "required": ["title", "description", "category", "deliverables", "skills", "budgetMin", "budgetMax", "suggestedDeliveryDays", "followUpQuestions"]
 }
