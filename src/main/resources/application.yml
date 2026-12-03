@@ -49,6 +49,8 @@ spring:
 
 server:
   port: ${PORT:8080}
+  # Behind the Vercel proxy: honour X-Forwarded-Proto/Host so links and the OpenAPI server URL use https.
+  forward-headers-strategy: framework
   error:
     include-message: never
 
